@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>創業大課｜陪跑筆記</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold-deep: #8B6914;
+    --gold-mid: #B8923A;
+    --gold-light: #D4AF6B;
+    --gold-pale: #E8D5A3;
+    --gold-subtle: #F5EDDA;
+    --gold-muted: #FAF5EC;
+    --ink: #1A1508;
+    --ink-mid: #3D2E0A;
+    --ink-light: #6B5523;
+    --ink-muted: #9A7E48;
+    --white: #FEFCF7;
+    --border: rgba(180, 140, 60, 0.25);
+    --border-strong: rgba(180, 140, 60, 0.5);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: #F0E8D0;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(212,175,107,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(139,105,20,0.1) 0%, transparent 50%);
+    min-height: 100vh;
+    font-family: 'Noto Sans TC', sans-serif;
+    color: var(--ink);
+    padding: 0 0 80px;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: linear-gradient(135deg, #1A1508 0%, #2D1F05 40%, #1A1508 100%);
+    padding: 48px 40px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 30px,
+      rgba(212,175,107,0.03) 30px,
+      rgba(212,175,107,0.03) 31px
+    );
+  }
+  .site-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  }
+  .brand-line {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.35em;
+    color: var(--gold-mid);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .site-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold-pale);
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .site-subtitle {
+    font-size: 13px;
+    color: var(--gold-mid);
+    letter-spacing: 0.15em;
+  }
+  .gold-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0 0;
+  }
+  .gold-ornament span {
+    height: 1px;
+    width: 60px;
+    background: linear-gradient(90deg, transparent, var(--gold-light));
+  }
+  .gold-ornament span:last-child {
+    background: linear-gradient(90deg, var(--gold-light), transparent);
+  }
+  .gold-ornament em {
+    font-style: normal;
+    color: var(--gold-light);
+    font-size: 16px;
+  }
+
+  /* ── VIDEO BANNER ── */
+  .video-banner {
+    background: linear-gradient(135deg, #2D1F05, #1A1508);
+    border-top: 1px solid rgba(212,175,107,0.15);
+    border-bottom: 1px solid rgba(212,175,107,0.15);
+    padding: 14px 40px;
+    text-align: center;
+  }
+  .video-banner a {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .video-banner a:hover { color: var(--gold-pale); }
+  .video-icon {
+    width: 20px; height: 20px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .video-icon::after {
+    content: '';
+    width: 0; height: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 6px solid currentColor;
+    margin-left: 2px;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ── STUDENT SECTION ── */
+  .student-section {
+    margin-top: 48px;
+  }
+  .student-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .student-number {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--gold-pale);
+    line-height: 1;
+    opacity: 0.4;
+    flex-shrink: 0;
+  }
+  .student-meta { flex: 1; }
+  .student-tag {
+    display: inline-block;
+    background: var(--gold-deep);
+    color: var(--gold-subtle);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 6px;
+  }
+  .student-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+    letter-spacing: 0.05em;
+  }
+  .student-desc {
+    font-size: 13px;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  /* ── CONTEXT BOX ── */
+  .context-box {
+    background: rgba(255,252,245,0.7);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold-light);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .context-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    color: var(--gold-deep);
+    margin-bottom: 8px;
+  }
+  .context-text {
+    font-size: 13.5px;
+    color: var(--ink-light);
+    line-height: 1.75;
+  }
+
+  /* ── INSIGHT CARD ── */
+  .insight-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .insight-card:hover { border-color: var(--border-strong); }
+  .insight-header {
+    background: linear-gradient(135deg, var(--gold-muted), rgba(250,245,236,0.5));
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .insight-icon {
+    width: 28px; height: 28px;
+    background: var(--gold-deep);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+    color: var(--gold-pale);
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 300;
+  }
+  .insight-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.03em;
+  }
+  .insight-body {
+    padding: 18px 20px;
+  }
+
+  /* ── COACH QUOTE ── */
+  .coach-quote {
+    background: linear-gradient(135deg, #1A1508 0%, #2D1F05 100%);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .coach-quote::before {
+    content: '「';
+    position: absolute;
+    top: 8px; left: 14px;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 36px;
+    color: var(--gold-deep);
+    line-height: 1;
+    opacity: 0.6;
+  }
+  .coach-quote p {
+    font-size: 14px;
+    color: var(--gold-pale);
+    line-height: 1.8;
+    padding-left: 12px;
+    font-style: italic;
+  }
+
+  /* ── ACTION LIST ── */
+  .action-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .action-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--gold-muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+  }
+  .action-num {
+    width: 22px; height: 22px;
+    background: var(--gold-deep);
+    color: var(--gold-pale);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .action-content {}
+  .action-main {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 3px;
+  }
+  .action-sub {
+    font-size: 12.5px;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  /* ── KEY PRINCIPLE ── */
+  .principle-block {
+    border-left: 2px solid var(--gold-light);
+    padding: 10px 16px;
+    margin: 14px 0;
+    background: rgba(255,252,245,0.5);
+  }
+  .principle-text {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.8;
+  }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 40px 0;
+  }
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  }
+  .section-divider span {
+    color: var(--gold-mid);
+    font-size: 16px;
+  }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    margin-top: 60px;
+    padding: 32px 40px;
+    background: linear-gradient(135deg, #1A1508, #2D1F05);
+    text-align: center;
+  }
+  .footer-brand {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 14px;
+    color: var(--gold-mid);
+    letter-spacing: 0.15em;
+    margin-bottom: 6px;
+  }
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(180,140,60,0.5);
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 600px) {
+    .site-header { padding: 36px 20px 32px; }
+    .site-title { font-size: 22px; }
+    .main-wrap { padding: 0 16px; }
+    .student-number { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="brand-line">阿金！人生進化中 · 創業大課</div>
+  <h1 class="site-title">商業陪跑筆記</h1>
+  <p class="site-subtitle">本場冠軍組 · 導師洞察與行動指引</p>
+  <div class="gold-ornament">
+    <span></span>
+    <em>◆</em>
+    <span></span>
+  </div>
+</header>
+
+<!-- VIDEO LINK -->
+<div class="video-banner">
+  <a href="https://drive.google.com/file/d/1KDzIgSllx9StaKKg2nKoJfQOg-R8oAL7/view?usp=share_link" target="_blank">
+    <span class="video-icon"></span>
+    點此觀看本場完整陪跑影片回放
+  </a>
+</div>
+
+<div class="main-wrap">
+
+  <!-- ══════════════════════════════════
+       STUDENT 01 · Jason 香水店
+  ══════════════════════════════════ -->
+  <section class="student-section">
+    <div class="student-header">
+      <div class="student-number">01</div>
+      <div class="student-meta">
+        <span class="student-tag">本場學員</span>
+        <div class="student-name">Jason ── 選品香水店主理人</div>
+        <div class="student-desc">實體店開業未滿一年，月營收約 120–150 萬，擅長社群經營與情緒價值銷售，正規劃展店台中與品類延伸。</div>
+      </div>
+    </div>
+
+    <!-- CONTEXT -->
+    <div class="context-box">
+      <div class="context-label">▸ 本次提問核心</div>
+      <p class="context-text">
+        官網下單率遠低於實體店面，想知道是否需要加強廣告投放；同時計畫在台中開第二間店，以及將二樓擴展為保養品與美容服務。
+      </p>
+    </div>
+
+    <!-- INSIGHT 1 -->
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-icon">一</div>
+        <div class="insight-title">官網問題的真正答案：你不是賣香水，你是賣關係</div>
+      </div>
+      <div class="insight-body">
+        <div class="coach-quote">
+          <p>大家是因為你的人跟你買東西，不是因為價格。官網跑不好，不是廣告的問題——是因為客人在網路上買不到你這個人。</p>
+        </div>
+        <div class="principle-block">
+          <p class="principle-text">你的強勢是情緒價值，而情緒價值無法在官網上被複製。社群社群互動率高、社群訊息常常 99+，這才是你真正的護城河。不需要糾結官網數字，要做的是把這個優勢往下一個階段延伸。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSIGHT 2 -->
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-icon">二</div>
+        <div class="insight-title">展店的本質問題：如何複製你自己</div>
+      </div>
+      <div class="insight-body">
+        <div class="coach-quote">
+          <p>你現在最大的問題不是展店，是人才培育。你開了台中店，但你不可能兩邊跑——新店的業績能不能跑起來，完全取決於你有沒有辦法把「你」這個人複製出去。</p>
+        </div>
+        <ul class="action-list">
+          <li class="action-item">
+            <div class="action-num">1</div>
+            <div class="action-content">
+              <div class="action-main">股權結構優先釐清，展店前找律師談</div>
+              <div class="action-sub">A 店（現有投資人 3/7 比例）與 B 店若持股比例不同，必須確認投資人的權利是「股權」還是「分紅權」。白紙黑字寫在股權上的東西，展新店也逃不開——這是第一優先。</div>
+            </div>
+          </li>
+          <li class="action-item">
+            <div class="action-num">2</div>
+            <div class="action-content">
+              <div class="action-main">建立員工複製機制</div>
+              <div class="action-sub">你現在只有一個員工，她跟你個性相近是好事。但展店後你需要的是一套讓人可以學的 SOP——從服務話術到情緒氛圍，都要能被傳承，不能只靠「跟我學」。</div>
+            </div>
+          </li>
+          <li class="action-item">
+            <div class="action-num">3</div>
+            <div class="action-content">
+              <div class="action-main">先做損益規劃，再談展店時間</div>
+              <div class="action-sub">兩間店加總後，現金需求與流量需求都會增加。在正式展店前，要有完整的損益預測——合計營收與毛利率，是否能達到原本設定的財務目標。</div>
+            </div>
+          </li>
+          <li class="action-item">
+            <div class="action-num">4</div>
+            <div class="action-content">
+              <div class="action-main">現在就開始瘋狂拉新，為新店備糧</div>
+              <div class="action-sub">展店後你會同時需要「更多現金」與「更多流量」。你擅長社群，現在就要開始加大內容投入、增加觸及，不要等到裝潢期才想到拉新這件事。</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- INSIGHT 3 -->
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-icon">三</div>
+        <div class="insight-title">品類延伸的正確順序：先穩保養美容，再談展店</div>
+      </div>
+      <div class="insight-body">
+        <div class="coach-quote">
+          <p>你的核心是賣「味道與質感」。品類延伸的邏輯是對的——會噴香水的人，也在意皮膚、在意形象。但展店跟保養美容同時推進，現金流會見底。</p>
+        </div>
+        <div class="principle-block">
+          <p class="principle-text">建議路徑：先把一二樓的保養品與美容服務做穩定，確認獲利模型可行後，再往台中展店。兩件事同時做，等於兩件事都做不好。選品策略上，不需要自己研發，先去研究同類型標竿（如 iSOP）的品類組合方式，直接引進別人已驗證的品項，在你的店裡跑一輪，再考慮自有品牌。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSIGHT 4 -->
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-icon">四</div>
+        <div class="insight-title">廣告操作：先外包驗證，再收回自己手上</div>
+      </div>
+      <div class="insight-body">
+        <div class="principle-block">
+          <p class="principle-text">官網廣告從來沒下過，這是高風險的學習曲線。建議先找代操——讓專業的人跑第一輪，確認成本可以被控制、ROI 合理之後，再把廣告的主控權收回自己手上自行操作。避免直接從零開始燒錢學習。</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="section-divider"><span>◆</span></div>
+
+  <!-- ══════════════════════════════════
+       STUDENT 02 · 蛋糕店搭檔
+  ══════════════════════════════════ -->
+  <section class="student-section">
+    <div class="student-header">
+      <div class="student-number">02</div>
+      <div class="student-meta">
+        <span class="student-tag">本場學員</span>
+        <div class="student-name">蛋糕店主理人與外場夥伴</div>
+        <div class="student-desc">兩人共同經營的甜點餐廳，一位主掌內場研發，一位負責外場服務，正在建立分工制度與優化用餐體驗。</div>
+      </div>
+    </div>
+
+    <!-- CONTEXT -->
+    <div class="context-box">
+      <div class="context-label">▸ 本次提問核心</div>
+      <p class="context-text">
+        店面全責分工表尚未完成；遇到客人反映餐點口味問題時，不確定該如何應對；以及是否應該多休一天來開發新品、還是維持現有營業天數的取捨。
+      </p>
+    </div>
+
+    <!-- INSIGHT 1 -->
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-icon">一</div>
+        <div class="insight-title">全責分工表不做完，所有問題都沒有答案</div>
+      </div>
+      <div class="insight-body">
+        <div class="coach-quote">
+          <p>你說「大致上討論完」——這不算做完。就是有做，還是沒做，只有這兩個答案。你沒有那麼無限多的下次。</p>
+        </div>
+        <div class="principle-block">
+          <p class="principle-text">餐點不符合客人口味、工作分配不均——這些問題的根源都在於沒有明確的全責分工。誰負責優化口味、誰負責外場體驗，必須白紙黑字寫清楚，才能討論誰的問題、誰來解決。</p>
+        </div>
+        <ul class="action-list">
+          <li class="action-item">
+            <div class="action-num">✓</div>
+            <div class="action-content">
+              <div class="action-main">本週完成全責分工表</div>
+              <div class="action-sub">明確列出店內每一項事務的負責人——內場口味調整歸主廚，外場體驗優化歸外場人員，不能有模糊地帶。</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- INSIGHT 2 -->
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-icon">二</div>
+        <div class="insight-title">口味問題的正確處理框架</div>
+      </div>
+      <div class="insight-body">
+        <div class="coach-quote">
+          <p>客人說難吃，有兩種完全不同的情況。一種是「心理預期沒管理好」，一種是「真的難吃」。這兩件事要分開處理，不能混在一起。</p>
+        </div>
+        <div class="principle-block">
+          <p class="principle-text"><strong>情況一：預期管理問題</strong><br>
+          你家的焦糖布丁如果是苦澀多於甜，那就在外場介紹菜單時提前說清楚，讓客人帶著正確預期進來吃。他即便吃到不如預期，也在你的預期之中——因為你已經說了。</p>
+        </div>
+        <div class="principle-block">
+          <p class="principle-text"><strong>情況二：口味品質問題</strong><br>
+          如果有真正的難吃反饋，看完食率。吃到難吃的東西，人不會吃完。如果大家都吃完了，通常是預期問題，不是品質問題。但仍要定期觀察全體客人的評價比例，適度調整。</p>
+        </div>
+        <ul class="action-list">
+          <li class="action-item">
+            <div class="action-num">1</div>
+            <div class="action-content">
+              <div class="action-main">外場介紹菜單時，主動鋪設第一層心理預期</div>
+              <div class="action-sub">在客人點餐前，外場說清楚這道料理的風味特色——不是賣弄，是讓客人帶著準確的預期進餐。</div>
+            </div>
+          </li>
+          <li class="action-item">
+            <div class="action-num">2</div>
+            <div class="action-content">
+              <div class="action-main">外場點單後，將客人偏好傳遞給廚師</div>
+              <div class="action-sub">若客人有特別提到口味偏好，外場開單時一起告知內場，讓廚師評估是否可以調整，不能調整就由外場解釋說明。</div>
+            </div>
+          </li>
+          <li class="action-item">
+            <div class="action-num">3</div>
+            <div class="action-content">
+              <div class="action-main">閒暇時主動與客人聊天，收集真實口味反饋</div>
+              <div class="action-sub">不是為了提升體驗氛圍，是為了取得最直接的情報。外場最靠近客人，這是你最重要的角色之一。</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- INSIGHT 3 -->
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-icon">三</div>
+        <div class="insight-title">休假與創新的取捨，答案是：爆品是你唯一的出路</div>
+      </div>
+      <div class="insight-body">
+        <div class="coach-quote">
+          <p>你停止創新，等於你停止打造爆品。而爆品，才是讓你有資格休更多天的那個東西。</p>
+        </div>
+        <div class="principle-block">
+          <p class="principle-text">創新不是為了有趣，是為了測試客人口味的邊界、找出爆品。爆品出現，就能拉高營收密度，讓你用更少的天數做到同樣甚至更高的業績。如果你停止創新，這個機會就消失了。</p>
+        </div>
+        <div class="principle-block">
+          <p class="principle-text">關鍵不在「要不要創新」，而在「創新效率」。如果你的研發速度夠快，不需要犧牲很多時間。如果慢，那就代表你本來就應該給自己更多時間來做這件事——不是一週多休一天，而是讓那一天真的產出讓客人回頭的理由。</p>
+        </div>
+        <ul class="action-list">
+          <li class="action-item">
+            <div class="action-num">✓</div>
+            <div class="action-content">
+              <div class="action-main">多休的那一天，必須產出可測試的新品</div>
+              <div class="action-sub">休假不是目的，是讓你有空間做出更好東西的手段。如果休了以後什麼都沒有改變，那就不值得休。</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- INSIGHT 4 -->
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-icon">四</div>
+        <div class="insight-title">面對不穩定情緒：你已經超過諮商需要解決的範疇</div>
+      </div>
+      <div class="insight-body">
+        <div class="coach-quote">
+          <p>你已經知道是什麼情況讓你不穩定，代表你已經過了諮商師幫你找出觸發點的階段。你現在需要的，是找到在那個情況裡讓自己穩定的方法。</p>
+        </div>
+        <div class="principle-block">
+          <p class="principle-text">諮商的邏輯像健身：先找到哪塊肌肉沒力，再開始訓練那塊。你已經知道你在哪裡沒力了——問題是怎麼練。如果你的環境會一直觸發你，情緒不穩定會一直出現，這不是你的問題，是環境的問題。改變環境，有時比改變自己更有效率。</p>
+        </div>
+        <div class="principle-block">
+          <p class="principle-text">「改變自己」不等於「勉強自己」。學會跟自己相處——發現自己本來就是什麼樣子——比強迫自己變成另一個人，更有效率、也更持久。</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="page-footer">
+  <div class="footer-brand">阿金！人生進化中 · 創業大課</div>
+  <div class="footer-copy">本筆記為商業陪跑課程學員專屬內容 · 請勿對外流傳</div>
+</footer>
+
+</body>
+</html>
